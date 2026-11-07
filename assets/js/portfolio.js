@@ -1098,7 +1098,7 @@ const mk = (e, t) => {
     revolve: (t) => {
       const a =
           '<div class="cn" style="--img:url(' +
-          e("c-gold") +
+          new URL(e("c-gold"), document.baseURI).href +
           ')"><div class="cw"><i class="coin-back"></i>' +
           [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
             .map((e) => '<i class="coin-edge" style="--z:' + e + 'px"></i>')
@@ -1546,7 +1546,7 @@ function csCoin(e) {
     ),
     e.querySelectorAll(".cc button").forEach((s) =>
       s.addEventListener("click", () => {
-        (t.style.setProperty("--img", "url(" + window._csA(s.dataset.k) + ")"),
+        (t.style.setProperty("--img", "url(" + new URL(window._csA(s.dataset.k), document.baseURI).href + ")"),
           t.style.setProperty(
             "--rim",
             {
