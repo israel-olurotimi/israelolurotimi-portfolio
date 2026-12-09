@@ -5002,6 +5002,11 @@ function csClose() {
         (() => {
           if (/[?&]app\b/.test(location.search)) return !1;
           try {
+            const v = +localStorage.getItem("io-first-visit") || 0;
+            if (!v) return (localStorage.setItem("io-first-visit", Date.now()), !0);
+            if (Date.now() - v < 36e5) return !0;
+          } catch (e) {}
+          try {
             return Date.now() - (+localStorage.getItem(a) || 0) < 864e6;
           } catch (e) {
             return !1;
