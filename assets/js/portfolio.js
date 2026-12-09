@@ -3208,6 +3208,7 @@ function csClose() {
           a: "up on the mountains",
           c: "up on the mountains",
           id: "DgsElffyKik",
+          t: 1796688000000,
         },
         {
           u: "https://www.instagram.com/reel/DgoxzB8xB2X/",
@@ -3215,6 +3216,7 @@ function csClose() {
           a: "this is your sign to pickup the ropes",
           c: "this is your sign to pickup the ropes",
           id: "DgoxzB8xB2X",
+          t: 1796515200000,
         },
         {
           u: "https://www.instagram.com/reel/Dgc9iVcxmOy/",
@@ -3222,6 +3224,7 @@ function csClose() {
           a: "Instagram post by olurotimii",
           c: "",
           id: "Dgc9iVcxmOy",
+          t: 1796169600000,
         },
         {
           u: "https://www.instagram.com/p/DgUqlPelXwq/",
@@ -3229,6 +3232,7 @@ function csClose() {
           a: "Wuh gine on?",
           c: "Wuh gine on?",
           id: "DgUqlPelXwq",
+          t: 1795910400000,
         },
         {
           u: "https://www.instagram.com/reel/DfCr2ZTNhMa/",
@@ -3236,6 +3240,7 @@ function csClose() {
           a: "BREAK THE PATTERN.",
           c: "BREAK THE PATTERN.",
           id: "DfCr2ZTNhMa",
+          t: 1795132800000,
         },
       ];
     let l = c.slice(),
@@ -3281,13 +3286,21 @@ function csClose() {
         .then((e) => {
           const t = e && Array.isArray(e.posts) ? e.posts : [];
           if (!t.length) return;
-          const n = t.map((e) => ({
-            u: e.u,
-            i: e.i,
-            a: String(e.c || "Instagram post").slice(0, 90),
-            c: e.c || "",
-            id: e.id,
-          }));
+          const k = (e) => (String(e.u).match(/\/(?:p|reel)\/([^/]+)/) || [])[1] || e.u,
+            q = new Set(),
+            n = t
+              .map((e) => ({
+                u: e.u,
+                i: e.i,
+                a: String(e.c || "Instagram post").slice(0, 90),
+                c: e.c || "",
+                id: e.id,
+                t: e.t || 0,
+              }))
+              .concat(c)
+              .sort((e, t) => (t.t || 0) - (e.t || 0))
+              .filter((e) => !q.has(k(e)) && q.add(k(e)))
+              .slice(0, 6);
           ((l = n.slice()),
             (r = n.slice(0, 6)),
             u(),

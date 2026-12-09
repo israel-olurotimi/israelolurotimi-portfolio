@@ -12,7 +12,8 @@ async function behold(url) {
       id: p.id,
       u: p.permalink,
       i: (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl,
-      c: p.prunedCaption || p.caption || ''
+      c: p.prunedCaption || p.caption || '',
+      t: p.timestamp ? Date.parse(p.timestamp) : 0
     }))
     .filter((p) => p.u && p.i)
     .slice(0, 6);
