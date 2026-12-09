@@ -3300,7 +3300,7 @@ function csClose() {
               .concat(c)
               .sort((e, t) => (t.t || 0) - (e.t || 0))
               .filter((e) => !q.has(k(e)) && q.add(k(e)))
-              .slice(0, 6);
+              .slice(0, 5);
           ((l = n.slice()),
             (r = n.slice(0, 6)),
             u(),
