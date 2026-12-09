@@ -3243,8 +3243,10 @@ function csClose() {
           t: 1795132800000,
         },
       ];
+    const isVid = (e) => !!e.v || /\/reel\//.test(e.u),
+      igCode = (e) => (String(e.u).match(/\/(?:p|reel)\/([^/]+)/) || [])[1] || "";
     let l = c.slice(),
-      r = c.slice(0, 6),
+      r = c.slice(0, 5),
       d = 0,
       p = null,
       h = 0;
@@ -3259,7 +3261,9 @@ function csClose() {
       a.innerHTML = r
         .map(
           (e, t) =>
-            '<a draggable="true" href="' +
+            '<a draggable="true"' +
+            (isVid(e) ? ' class="vid"' : "") +
+            ' href="' +
             s(e.u) +
             '" data-i="' +
             t +
@@ -3296,6 +3300,7 @@ function csClose() {
                 c: e.c || "",
                 id: e.id,
                 t: e.t || 0,
+                v: !!e.v,
               }))
               .concat(c)
               .sort((e, t) => (t.t || 0) - (e.t || 0))
@@ -3375,11 +3380,24 @@ function csClose() {
       w = v.querySelector(".igp a"),
       b = v.querySelector(".igx"),
       E = v.querySelector(".lab"),
-      L = () => v.classList.contains("show");
+      L = () => v.classList.contains("show"),
+      igF = Object.assign(document.createElement("iframe"), {
+        title: "Instagram reel",
+        hidden: !0,
+        loading: "lazy",
+        allow: "autoplay; encrypted-media; picture-in-picture",
+        className: "igreel",
+      });
+    (g.after(igF), igF.setAttribute("allowfullscreen", ""));
     function k(e, t) {
       if (!r.length) return;
       d = (e + r.length) % r.length;
       const s = r[d];
+      if (isVid(s) && igCode(s)) {
+        (g.hidden = !0),
+          (igF.hidden = !1),
+          (igF.src = "https://www.instagram.com/reel/" + igCode(s) + "/embed/");
+      } else ((g.hidden = !1), (igF.hidden = !0), igF.src && (igF.src = "about:blank"));
       ((g.src = s.i),
         (g.alt = s.a),
         (y.textContent = s.c),
@@ -3417,7 +3435,8 @@ function csClose() {
     }
     function x() {
       L() &&
-        (v.classList.remove("show"),
+        (igF.hidden || ((igF.src = "about:blank"), (igF.hidden = !0), (g.hidden = !1)),
+        v.classList.remove("show"),
         (document.body.style.overflow = ""),
         mvT(v, 0, 0),
         sync(),
