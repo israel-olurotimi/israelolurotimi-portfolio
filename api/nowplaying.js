@@ -29,6 +29,7 @@ module.exports = async (req, res) => {
       at: playing || !t.date ? null : +t.date.uts
     });
   } catch (e) {
+    console.error('nowplaying feed failed:', e.message);
     res.status(502).json({ error: 'feed', unavailable: true });
   }
 };

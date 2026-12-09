@@ -40,6 +40,7 @@ module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
     res.status(200).json({ posts });
   } catch (e) {
+    console.error('instagram feed failed:', e.message);
     res.status(502).json({ error: 'feed', unavailable: true });
   }
 };
