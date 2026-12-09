@@ -9648,3 +9648,8 @@ html.pan #cur {
   .gmw > .ctl .ctl-b { grid-template-columns: minmax(0, 1fr); }
   .gmw > .ctl .ctc:first-child { grid-column: auto; }
 }
+
+/* Now playing card hidden until a music source works */
+#nw {
+  display: none !important;
+}
