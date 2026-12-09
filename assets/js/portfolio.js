@@ -3276,6 +3276,25 @@ function csClose() {
       m.setAttribute("role", "status"),
       (m.textContent = "Saved posts. Open Instagram for the latest."),
       a.parentNode.insertBefore(m, a),
+      fetch("/api/instagram")
+        .then((e) => (e.ok ? e.json() : null))
+        .then((e) => {
+          const t = e && Array.isArray(e.posts) ? e.posts : [];
+          if (!t.length) return;
+          const n = t.map((e) => ({
+            u: e.u,
+            i: e.i,
+            a: String(e.c || "Instagram post").slice(0, 90),
+            c: e.c || "",
+            id: e.id,
+          }));
+          ((l = n.slice()),
+            (r = n.slice(0, 6)),
+            u(),
+            (o.hidden = l.length < 2),
+            (m.textContent = "Latest from Instagram."));
+        })
+        .catch(() => {}),
       a.addEventListener(
         "error",
         (e) => {
