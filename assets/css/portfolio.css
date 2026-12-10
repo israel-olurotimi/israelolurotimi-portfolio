@@ -9649,7 +9649,7 @@ html.pan #cur {
   .gmw > .ctl .ctc:first-child { grid-column: auto; }
 }
 
-/* Now playing card hidden until a music source works */
-#nw {
+/* Music section hidden until a music source works */
+#pl-music {
   display: none !important;
 }
