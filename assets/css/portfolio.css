@@ -3687,8 +3687,8 @@ html.cv #cv .csec .frame {
 }
 .igc .igreel {
   display: block;
-  width: min(100%, 340px);
-  height: min(600px, 70vh);
+  width: min(100%, 300px);
+  height: min(520px, 62vh);
   margin: 0 auto;
   border: 0;
   border-radius: 4px;

@@ -3427,7 +3427,7 @@ function csClose() {
           "MEASURE" === t.type &&
           t.details &&
           +t.details.height > 0 &&
-          (igF.style.height = Math.min(+t.details.height, 0.86 * innerHeight) + "px");
+          (igF.style.height = Math.min(+t.details.height, 0.62 * innerHeight) + "px");
       }));
     function k(e, t) {
       if (!r.length) return;
