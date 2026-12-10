@@ -879,11 +879,11 @@ const CS = [
         "Creative director",
         "2026",
         "Brand identity system (RXUT)",
-        "Live, ongoing brand oversight",
+        "Live",
       ],
       u: "https://revolveinc.org",
       ul: "Visit revolveinc.org",
-      c: "Revolve is a gold-backed digital asset platform for the African market, and it needed a brand it could launch with. I directed the full identity: logo, the RXUT token identity, iconography, patterns, logo animation, tone of voice and co-branding rules, all brought together in one set of guidelines. You can see the system at work across the app, billboards, banners, social and staff ID below. I still look after the brand on a retainer.",
+      c: "Revolve is a gold-backed digital asset platform for the African market, and it needed a brand it could launch with. I directed the full identity: logo, the RXUT token identity, iconography, patterns, tone of voice and co-branding rules, all brought together in one set of guidelines. You can see the system at work across the app, billboards, banners, social and staff ID below.",
     },
     {
       id: "yadsale",
@@ -897,7 +897,7 @@ const CS = [
       ],
       u: "https://yadsale.com",
       ul: "Visit yadsale.com",
-      c: "Yadsale is an informal marketplace where anyone can buy and sell safely. I designed the logo and identity in 2023. Then, on a social media contract from 2025 to 2026, I turned the team's requests into design direction and storyboards for the graphic and motion designer, so every post felt like part of one brand world. The contract ended on good terms when Yadsale brought design in-house to handle more volume.",
+      c: "Yadsale is an informal marketplace where anyone can buy and sell safely. I designed the logo and identity in 2023. Then, on a social media contract from 2025 to 2026, I turned the team's requests into design direction and storyboards for the graphic and motion designer, so every post felt like part of one brand world.",
     },
   ],
   phi = (e, t) =>

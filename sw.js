@@ -1,5 +1,5 @@
-const CACHE = 'io-launch-v19';
-const CORE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/assets/css/portfolio.css?v=20261209-cs2', '/assets/js/portfolio.js?v=20261209-cs2', '/assets/js/interface-sound.js?v=20261209-cs2'];
+const CACHE = 'io-launch-v20';
+const CORE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/assets/css/portfolio.css?v=20261209-cs3', '/assets/js/portfolio.js?v=20261209-cs3', '/assets/js/interface-sound.js?v=20261209-cs3'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
