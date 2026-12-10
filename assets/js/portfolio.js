@@ -3537,35 +3537,7 @@ function csClose() {
               ),
             ),
           (a.scrollLeft = 0));
-      }),
-      fetch("https://feeds.behold.so/VJFSIcsBoPsWxsIx0r47", {
-        signal: AbortSignal.timeout(8e3),
-      })
-        .then((e) => (e.ok ? e.json() : Promise.reject()))
-        .then((e) => {
-          const t = e.posts || e;
-          if (!Array.isArray(t)) throw new Error("Unavailable feed");
-          const s = t
-            .map((e) => ({
-              u: e.permalink || e.url,
-              i:
-                (e.sizes && e.sizes.medium && e.sizes.medium.mediaUrl) ||
-                e.thumbnailUrl ||
-                e.mediaUrl ||
-                e.img,
-              a: (e.caption || e.alt || "Instagram post").slice(0, 90),
-              c: (e.caption || e.alt || "").slice(0, 240),
-            }))
-            .filter((e) => e.u && e.i)
-            .slice(0, 12);
-          if (!s.length) throw new Error("Empty feed");
-          ((l = s),
-            (r = l.slice(0, 6)),
-            u(),
-            (o.hidden = l.length < 2),
-            (m.hidden = !0));
-        })
-        .catch(() => {}));
+      }));
   })(),
   (function () {
     const e = (e) => document.getElementById(e),
