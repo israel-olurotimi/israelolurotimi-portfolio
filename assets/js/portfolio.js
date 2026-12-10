@@ -869,7 +869,7 @@ const CS = [
       ],
       u: "https://lykluk.com",
       ul: "Visit lykluk.com",
-      c: "Lykluk wanted one place where African creators could post short videos, go live in their own language, sell to fans and get paid, all on low data. Through Rebrand, I led the design across the whole product over four months. I built a new design system first, so the mobile app, the creator web app and the admin platform could all share one language. Then I designed the mobile app end to end, covering video, the marketplace, monetisation and the wallet, and worked with the dev team through launch.",
+      c: "Lykluk wanted one place where African creators could post short videos, go live in their own language, sell to fans and get paid, all on low data. Through Rebrand, I led the design across the whole product over four months. I built a new design system first, so the mobile app, the creator web app and the admin platform could all share one language. Then I designed the mobile app end to end, covering video, the marketplace, monetisation and the wallet.",
     },
     {
       id: "revolve",
@@ -897,7 +897,7 @@ const CS = [
       ],
       u: "https://yadsale.com",
       ul: "Visit yadsale.com",
-      c: "Yadsale is an informal marketplace where anyone can buy and sell safely. I designed the logo and identity in 2023. Then, on a social media contract from 2025 to 2026, I turned the team's requests into design direction and storyboards for the graphic and motion designer, so every post felt like part of one brand world.",
+      c: "Yadsale is an informal marketplace where anyone can buy and sell safely. I designed the logo and identity in 2023. Then, on a social media contract from 2025 to 2026, I turned Yadsale's requests into design direction, working together with a design team.",
     },
   ],
   phi = (e, t) =>
@@ -1111,7 +1111,7 @@ const mk = (e, t) => {
           '<span class="mk" role="img" aria-label="' +
           a +
           '" style="--m:url(' +
-          e(t) +
+          new URL(e(t), document.baseURI).href +
           ");--c:" +
           s +
           '"></span>',
