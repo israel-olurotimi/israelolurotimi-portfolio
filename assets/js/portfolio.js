@@ -855,7 +855,7 @@ const CS = [
       ],
       u: "https://checksoma.com",
       ul: "Visit checksoma.com",
-      c: "Schools in Nigeria run on structures that generic school software doesn't understand, like continuous assessment, grade progression and term fees, and the internet isn't always reliable. I own the product design, UX strategy and architecture. The product is modelled on how a Nigerian secondary school actually runs, and it works offline first, so attendance, results, fees and announcements keep moving when the connection drops.",
+      c: "SOMA is a secondary school management app, designed around how secondary schools in Nigeria actually run. It makes attendance, continuous assessment, results and fees feel seamless day to day, and it keeps taking records even when the internet is down. I own the product design, UX strategy and architecture.",
     },
     {
       id: "lykluk",
