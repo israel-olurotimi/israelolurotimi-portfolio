@@ -855,7 +855,7 @@ const CS = [
       ],
       u: "https://checksoma.com",
       ul: "Visit checksoma.com",
-      c: "Schools in Nigeria run on structures that generic school software doesn't understand, like continuous assessment, grade progression and term fees, and the internet isn't always there. As a co-founder, I own the product design, UX strategy and architecture. I modelled the product on how a Nigerian secondary school actually runs, and made it work offline first, so attendance, results, fees and announcements keep moving when the connection drops. I also built the brand and the go-to-market plan. SOMA is in beta now.",
+      c: "Schools in Nigeria run on structures that generic school software doesn't understand, like continuous assessment, grade progression and term fees, and the internet isn't always reliable. I own the product design, UX strategy and architecture. The product is modelled on how a Nigerian secondary school actually runs, and it works offline first, so attendance, results, fees and announcements keep moving when the connection drops.",
     },
     {
       id: "lykluk",
