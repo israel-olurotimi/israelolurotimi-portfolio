@@ -437,16 +437,6 @@ footer {
   transition: --or 1s var(--liq);
   interpolate-size: allow-keywords;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --canvas: #141414;
-    --frame: #1e1e1e;
-    --ink: #f2f0ea;
-    --soft: #9d988e;
-    --line: #333;
-    --dot: #2b2b2b;
-  }
-}
 :root[data-theme="midnight"] {
   --canvas: #141414;
   --frame: #1e1e1e;
@@ -1224,11 +1214,6 @@ summary h3 {
 
 :root {
   --fade: #b4b2ac;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --fade: #4b4944;
-  }
 }
 :root[data-theme="midnight"] {
   --fade: #4b4944;
@@ -3702,10 +3687,12 @@ html.cv #cv .csec .frame {
 }
 .igc .igreel {
   display: block;
-  width: 100%;
-  height: min(640px, 64vh);
+  width: min(100%, 340px);
+  height: min(600px, 70vh);
+  margin: 0 auto;
   border: 0;
-  background: #e8e4da;
+  border-radius: 4px;
+  background: #fff;
 }
 .igc .igreel[hidden],
 .igc img[hidden] {

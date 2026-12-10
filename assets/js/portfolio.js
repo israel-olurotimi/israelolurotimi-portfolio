@@ -173,10 +173,11 @@ const TH = [
   ["blueprint", "Blueprint", "#7DD3FC"],
   ["mono", "Grayscale", "#1F1F23"],
 ];
-TH.some((e) => e[0] === S.theme) ||
-  (S.theme = matchMedia("(prefers-color-scheme:dark)").matches
-    ? "midnight"
-    : "studio");
+(S.tv ||
+  ("midnight" === S.theme && ((S.theme = "studio"), (S.accent = "#E15B0F")),
+  (S.tv = 1),
+  save()),
+  TH.some((e) => e[0] === S.theme) || (S.theme = "studio"));
 const cyc = (e) => {
     let t = TH.findIndex((e) => e[0] === S.theme);
     ((t = (t + e + TH.length) % TH.length),
@@ -854,21 +855,21 @@ const CS = [
       ],
       u: "https://checksoma.com",
       ul: "Visit checksoma.com",
-      c: "Attendance, results, fees and announcements in one place, working without reliable internet. I lead product design, UX strategy and product architecture, alongside the brand identity and go-to-market strategy.",
+      c: "Schools in Nigeria run on structures that generic school software doesn't understand, like continuous assessment, grade progression and term fees, and the internet isn't always there. As a co-founder, I own the product design, UX strategy and architecture. I modelled the product on how a Nigerian secondary school actually runs, and made it work offline first, so attendance, results, fees and announcements keep moving when the connection drops. I also built the brand and the go-to-market plan. SOMA is in beta now.",
     },
     {
       id: "lykluk",
       t: "Lykluk",
       l: "Social commerce and video platform.",
       m: [
-        "UI/UX designer",
+        "Product & brand design lead, through Rebrand",
         "2025",
         "Mobile app, creator and ad tools, admin, design system",
-        "Live on Google Play, 1k+ downloads",
+        "Live",
       ],
       u: "https://lykluk.com",
       ul: "Visit lykluk.com",
-      c: "",
+      c: "Lykluk wanted one place where African creators could post short videos, go live in their own language, sell to fans and get paid, all on low data. Through Rebrand, I led the design across the whole product over four months. I built a new design system first, so the mobile app, the creator web app and the admin platform could all share one language. Then I designed the mobile app end to end, covering video, the marketplace, monetisation and the wallet, and worked with the dev team through launch.",
     },
     {
       id: "revolve",
@@ -878,11 +879,11 @@ const CS = [
         "Creative director",
         "2026",
         "Brand identity system (RXUT)",
-        "Delivered",
+        "Live, ongoing brand oversight",
       ],
       u: "https://revolveinc.org",
       ul: "Visit revolveinc.org",
-      c: "I directed the flagship brand identity system for Revolve (RXUT), a gold-backed digital asset platform.",
+      c: "Revolve is a gold-backed digital asset platform for the African market, and it needed a brand it could launch with. I directed the full identity: logo, the RXUT token identity, iconography, patterns, logo animation, tone of voice and co-branding rules, all brought together in one set of guidelines. You can see the system at work across the app, billboards, banners, social and staff ID below. I still look after the brand on a retainer.",
     },
     {
       id: "yadsale",
@@ -890,13 +891,13 @@ const CS = [
       l: "Brand and creative direction.",
       m: [
         "Brand and creative director",
-        "2026",
+        "2023, 2025 to 2026",
         "Brand identity, social campaigns, motion",
-        "Live",
+        "Completed",
       ],
       u: "https://yadsale.com",
       ul: "Visit yadsale.com",
-      c: "",
+      c: "Yadsale is an informal marketplace where anyone can buy and sell safely. I designed the logo and identity in 2023. Then, on a social media contract from 2025 to 2026, I turned the team's requests into design direction and storyboards for the graphic and motion designer, so every post felt like part of one brand world. The contract ended on good terms when Yadsale brought design in-house to handle more volume.",
     },
   ],
   phi = (e, t) =>
@@ -945,7 +946,9 @@ const mk = (e, t) => {
       e.m
         .map((e, t) => "<div><span>" + o[t] + "</span>" + e + "</div>")
         .join("") +
-      "</div><p>" +
+      "</div>" +
+      (e.c ? '<p class="cst">' + e.c + "</p>" : "") +
+      "<p>" +
       t +
       "</p></header>",
     c = (e, t, s) =>
@@ -2831,6 +2834,12 @@ function csClose() {
               p,
             );
       return (
+        ((window.__pxo = (window.__pxo || 0) + 1), "") +
+        '<defs><filter id="pxo' +
+        window.__pxo +
+        '" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feFlood flood-color="#1C160E"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#pxo' +
+        window.__pxo +
+        ')">' +
         v(
           [
             [4, 4, 8, 5],
@@ -2840,6 +2849,20 @@ function csClose() {
             [12, 6, 1, 2],
           ],
           r,
+        ) +
+        v(
+          [
+            [11, 4, 1, 5],
+            [5, 9, 6, 1],
+          ],
+          "rgba(0,0,0,.14)",
+        ) +
+        v(
+          [
+            [4, 7, 1, 1],
+            [11, 7, 1, 1],
+          ],
+          "rgba(255,110,110,.28)",
         ) +
         v(
           l
@@ -2873,6 +2896,7 @@ function csClose() {
             v([[12, 5, 2, 2]], r) +
             "</g>"
           : "") +
+        v([[4, 13, 8, 1]], "rgba(0,0,0,.16)") +
         v(
           [
             [5, 14, 2, 2],
@@ -2881,7 +2905,7 @@ function csClose() {
           p,
         ) +
         f +
-        v([[7, 8, 2, 1]], p) +
+        v([[7, 8, 2, 1]], "rgba(28,22,14,.55)") +
         v(a[u.hs] || [], "cap" === u.hs ? d : t[u.hc]) +
         ("locs" === u.hs
           ? v(
@@ -2900,16 +2924,7 @@ function csClose() {
           : "") +
         ("both" === u.ac ? v(n, t[u.hc]) : "") +
         v(
-          o[
-            "phones" !== u.ac ||
-            6 !== u.sk ||
-            "fade" !== u.hs ||
-            0 !== u.hc ||
-            1 !== u.oc ||
-            (window.__np && window.__np.playing)
-              ? u.ac
-              : "none"
-          ] || [],
+          o[u.ac] || [],
           "glasses" === u.ac
             ? p
             : "both" === u.ac
@@ -2917,7 +2932,17 @@ function csClose() {
               : "chain" === u.ac
                 ? "#F2B04B"
                 : "#E15B0F",
-        )
+        ) +
+        ("phones" === u.ac
+          ? v(
+              [
+                [2, 7, 2, 1],
+                [12, 7, 2, 1],
+              ],
+              "rgba(0,0,0,.25)",
+            )
+          : "") +
+        "</g>"
       );
     }
     let y = [0, 0],
@@ -3204,7 +3229,7 @@ function csClose() {
       c = [
         {
           u: "https://www.instagram.com/reel/DgsElffyKik/",
-          i: "assets/gram/ig-DgsElffyKik.webp",
+          i: "assets/gram/ig2-DgsElffyKik.webp",
           a: "up on the mountains",
           c: "up on the mountains",
           id: "DgsElffyKik",
@@ -3212,7 +3237,7 @@ function csClose() {
         },
         {
           u: "https://www.instagram.com/reel/DgoxzB8xB2X/",
-          i: "assets/gram/ig-DgoxzB8xB2X.webp",
+          i: "assets/gram/ig2-DgoxzB8xB2X.webp",
           a: "this is your sign to pickup the ropes",
           c: "this is your sign to pickup the ropes",
           id: "DgoxzB8xB2X",
@@ -3220,7 +3245,7 @@ function csClose() {
         },
         {
           u: "https://www.instagram.com/reel/Dgc9iVcxmOy/",
-          i: "assets/gram/ig-Dgc9iVcxmOy.webp",
+          i: "assets/gram/ig2-Dgc9iVcxmOy.webp",
           a: "Instagram post by olurotimii",
           c: "",
           id: "Dgc9iVcxmOy",
@@ -3228,7 +3253,7 @@ function csClose() {
         },
         {
           u: "https://www.instagram.com/p/DgUqlPelXwq/",
-          i: "assets/gram/ig-DgUqlPelXwq.webp",
+          i: "assets/gram/ig2-DgUqlPelXwq.webp",
           a: "Wuh gine on?",
           c: "Wuh gine on?",
           id: "DgUqlPelXwq",
@@ -3236,7 +3261,7 @@ function csClose() {
         },
         {
           u: "https://www.instagram.com/reel/DfCr2ZTNhMa/",
-          i: "assets/gram/ig-DfCr2ZTNhMa.webp",
+          i: "assets/gram/ig2-DfCr2ZTNhMa.webp",
           a: "BREAK THE PATTERN.",
           c: "BREAK THE PATTERN.",
           id: "DfCr2ZTNhMa",
@@ -3388,7 +3413,22 @@ function csClose() {
         allow: "autoplay; encrypted-media; picture-in-picture",
         className: "igreel",
       });
-    (g.after(igF), igF.setAttribute("allowfullscreen", ""));
+    (g.after(igF),
+      igF.setAttribute("allowfullscreen", ""),
+      addEventListener("message", (e) => {
+        if (!/(^|\.)instagram\.com$/.test(new URL(e.origin).hostname)) return;
+        let t = e.data;
+        try {
+          "string" == typeof t && (t = JSON.parse(t));
+        } catch (e) {
+          return;
+        }
+        t &&
+          "MEASURE" === t.type &&
+          t.details &&
+          +t.details.height > 0 &&
+          (igF.style.height = Math.min(+t.details.height, 0.86 * innerHeight) + "px");
+      }));
     function k(e, t) {
       if (!r.length) return;
       d = (e + r.length) % r.length;
@@ -4130,7 +4170,7 @@ function csClose() {
           k: "LEVEL 3",
           d: "Jan 2024 to Present",
           t: "TheBrand™",
-          h: "Product Design & Creative Lead",
+          h: "Creative Director & Design Lead",
           b: "designed the new <a href=\"#\" class=\"cl\" data-cs=\"lykluk\">Lykluk</a> interface and design system, plus new brand systems for <a href=\"#\" class=\"cl\" data-cs=\"yadsale\">Yadsale</a>, <a href=\"#\" class=\"cl\" data-cs=\"revolve\">Revolve</a>, <a class='ext' href='https://www.instagram.com/p/DYWjhXXCNnu/' target='_blank' rel='noopener'>Project I-Q</a>, <a class='ext' href='https://www.instagram.com/reel/DTSPCxsiCz7/' target='_blank' rel='noopener'>Buk-Maris</a>, <a class='ext' href='https://www.instagram.com/barofjams/' target='_blank' rel='noopener'>JamBar</a>, <a class='ext' href='https://www.instagram.com/wellanin_psych/' target='_blank' rel='noopener'>Wellanin</a> Psychiatry & Journeys, among other brands and businesses across several industries. led, managed and collaborated with some of the most hardworking and motivated people, and saw first-hand how good, structured design and products help a business scale. met some amazing clients and partners who turned into family ❤️",
           p: "a handful of brands, one very full calendar 🙃",
         },
@@ -4647,15 +4687,15 @@ function csClose() {
         },
         {
           k: "out",
-          n: "lunch, with keyframes",
+          n: "launch with figma",
           a: "640/853",
           c: "#B8379A",
-          d: "Food in front, a motion timeline open on the laptop behind it.",
+          d: "Food in front, Figma open on the laptop behind it.",
           y: "2025",
           r: "Photo",
           t: "Phone photo",
           img: "assets/archive/a11.webp",
-          note: "lunch break. the timeline can wait.",
+          note: "lunch break. figma can wait.",
         },
       ],
       t = (e) => document.getElementById(e);
@@ -5007,9 +5047,7 @@ function csClose() {
           h.setAttribute("aria-label", "Reset all settings"),
           (S.name = ""),
           (S.cur = !0),
-          (S.theme = matchMedia("(prefers-color-scheme:dark)").matches
-            ? "midnight"
-            : "studio"),
+          (S.theme = "studio"),
           (S.accent = (TH.find((e) => e[0] === S.theme) || TH[0])[2]),
           save(),
           apply(),
