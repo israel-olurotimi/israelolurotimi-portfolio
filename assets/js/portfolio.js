@@ -3228,6 +3228,14 @@ function csClose() {
       i = (e) => "<i>IG·" + String(e + 1).padStart(2, "0") + "</i>",
       c = [
         {
+          u: "https://www.instagram.com/reel/Dg7CBSSBTKs/",
+          i: "assets/gram/ig2-Dg7CBSSBTKs.webp",
+          a: "blessed & grateful to God 💫 keep grinding and stay focused.",
+          c: "blessed & grateful to God 💫 keep grinding and stay focused.",
+          id: "Dg7CBSSBTKs",
+          t: 1797237344000,
+        },
+        {
           u: "https://www.instagram.com/reel/DgsElffyKik/",
           i: "assets/gram/ig2-DgsElffyKik.webp",
           a: "up on the mountains",
